@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Open in YubePiP</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:16px;padding:24px;text-align:center;font:18px/1.5 system-ui,sans-serif;background:light-dark(#fff,#171513);color:light-dark(#111,#eee9e3)}
+h1{font-size:28px;margin:0}p{margin:0;max-width:34ch}
+#go{background:#c8371e;color:#fff;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:10px}
+#yt{color:inherit}[hidden]{display:none}
+</style></head><body>
+<h1 id="t">Opening YubePiP…</h1>
+<p id="m">If Safari asks, tap Open. Nothing happened? Use the button.</p>
+<a id="go" hidden>Open in YubePiP</a>
+<a id="yt" hidden>Watch on YouTube instead</a>
+<script>
+// ?v=VIDEO_ID opens one video, ?q=WORDS opens a YouTube search. Only YouTube addresses are ever built.
+const p = new URLSearchParams(location.search), v = p.get('v') || '', q = (p.get('q') || '').slice(0, 200);
+const path = /^[\w-]{11}$/.test(v) ? 'watch?v=' + v : q ? 'results?search_query=' + encodeURIComponent(q) : '';
+const el = id => document.getElementById(id);
+if (path) {
+  const app = 'yubepiphttps://www.youtube.com/' + path;
+  el('go').href = app; el('yt').href = 'https://www.youtube.com/' + path;
+  el('go').hidden = el('yt').hidden = false;
+  // wait for load so the button is on screen if the app doesn't open
+  addEventListener('load', () => setTimeout(() => { location.href = app; }, 50));
+} else {
+  el('t').textContent = 'No video in this link';
+  el('m').textContent = 'Open this page from a YubePiP button.';
+}
+</script>
+</body></html>
